@@ -284,9 +284,9 @@ function gameOver() {
 document.addEventListener("keydown", function(event) {
     const keys = {
         ArrowUp: [0, -1],
-        ArrowDown: [0, 1],
+        ArrowDown:,
         ArrowLeft: [-1, 0],
-        ArrowRight: [1, 0] [1, 0]
+        ArrowRight: [1, 0]
     };
 
     if (!keys[event.key]) return;
@@ -304,6 +304,5 @@ document.addEventListener("keydown", function(event) {
 resetGame();
 loadLeaderboard();
 </script>
-
 </body>
 </html>
