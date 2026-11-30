@@ -48,3 +48,16 @@ A browser-based arcade game deployed on a 100% serverless, free-tier **Microsoft
 ## 🚀 Troubleshooting & Lessons Learned
 * **API Routing & Managed Functions:** Configured `api_location: "api"` in the GitHub Actions workflow so Azure Static Web Apps automatically builds and routes `/api/*` requests to the Node.js v4 programming model.
 * **HTTP 500 Diagnostics:** Used browser DevTools Network inspection and Azure Data Explorer to diagnose and resolve a container mismatch (`SnakeGameDB` vs. `HighScores`), restoring end-to-end persistence.
+
+---
+
+## 📸 Proof of Deployment & Cloud Telemetry
+
+### 1. Live HTTPS Game & Cloud Score Sync (Azure Static Web Apps)
+![Live Snake Game](live-game.png)
+
+### 2. NoSQL Score Persistence (Azure Cosmos DB Data Explorer)
+![Cosmos DB HighScores](cosmos-db.png)
+
+### 3. End-to-End API & Dependency Telemetry (Application Insights)
+![Application Insights Telemetry](app-insights.png)
