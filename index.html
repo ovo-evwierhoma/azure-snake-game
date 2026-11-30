@@ -284,9 +284,9 @@ function gameOver() {
 document.addEventListener("keydown", function(event) {
     const keys = {
         ArrowUp: [0, -1],
-        ArrowDown:,
+        ArrowDown: [0, 1],
         ArrowLeft: [-1, 0],
-        ArrowRight: [1, 0]
+        ArrowRight: [1, 0] [1, 0]
     };
 
     if (!keys[event.key]) return;
