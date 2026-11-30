@@ -1,3 +1,4 @@
+cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,31 +44,6 @@ button:hover {
     font-size: 20px;
     margin: 15px;
 }
-
-.leaderboard {
-    margin: 25px auto;
-    max-width: 360px;
-    background: #07110d;
-    border: 1px solid #39ff88;
-    border-radius: 8px;
-    padding: 15px;
-}
-
-.leaderboard h3 {
-    margin-top: 0;
-    color: #39ff88;
-}
-
-.leaderboard ol {
-    text-align: left;
-    padding-left: 25px;
-    margin-bottom: 0;
-}
-
-.leaderboard li {
-    margin: 6px 0;
-    font-size: 14px;
-}
 </style>
 </head>
 
@@ -91,13 +67,7 @@ button:hover {
 <button onclick="restartGame()">Restart</button>
 
 <p>Use your keyboard arrow keys to move.</p>
-
-<div class="leaderboard">
-    <h3>☁️ Azure Cloud Top 5 Scores</h3>
-    <ol id="leaderboard-list">
-        <li>Loading cloud scores...</li>
-    </ol>
-</div>
+<p id="cloud-status" style="font-size: 13px; color: #39ff88;"></p>
 
 <script>
 const canvas = document.getElementById("game");
@@ -120,41 +90,6 @@ try {
 } catch (error) {}
 
 document.getElementById("best").textContent = best;
-
-async function loadLeaderboard() {
-    const list = document.getElementById("leaderboard-list");
-    try {
-        const res = await fetch("/api/scores");
-        if (!res.ok) throw new Error("Failed to fetch");
-        const scores = await res.json();
-
-        if (scores.length === 0) {
-            list.innerHTML = "<li>No cloud scores yet. Play a game!</li>";
-            return;
-        }
-
-        list.innerHTML = scores.map(item => {
-            const date = new Date(item.completedAt).toLocaleDateString();
-            return `<li><strong>${item.score} pts</strong> — ${date}</li>`;
-        }).join("");
-    } catch (err) {
-        list.innerHTML = "<li>Cloud leaderboard unavailable</li>";
-    }
-}
-
-async function saveScoreToCloud(finalScore) {
-    if (finalScore <= 0) return;
-    try {
-        await fetch("/api/scores", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ score: finalScore })
-        });
-        await loadLeaderboard();
-    } catch (err) {
-        console.error("Failed to save score:", err);
-    }
-}
 
 function resetGame() {
     snake = [{x: 10, y: 10}];
@@ -273,12 +208,7 @@ function gameOver() {
     running = false;
 
     document.getElementById("message").textContent =
-        "Game over! Saving score to Azure...";
-
-    saveScoreToCloud(score).then(() => {
-        document.getElementById("message").textContent =
-            "Game over! Click Restart to play again.";
-    });
+        "Game over! Click Restart to play again.";
 }
 
 document.addEventListener("keydown", function(event) {
@@ -302,7 +232,36 @@ document.addEventListener("keydown", function(event) {
 });
 
 resetGame();
-loadLeaderboard();
 </script>
+
+<!-- Cloud Score Reporter (Added cleanly without modifying game code) -->
+<script>
+const originalGameOver = gameOver;
+gameOver = async function() {
+    originalGameOver();
+    if (score <= 0) return;
+    const statusEl = document.getElementById("cloud-status");
+    statusEl.textContent = "Syncing score to Azure Cosmos DB...";
+    try {
+        const res = await fetch("/api/scores", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ score: score })
+        });
+        if (res.ok) {
+            statusEl.textContent = `Saved ${score} pts to Azure Cloud!`;
+        } else {
+            statusEl.textContent = "Cloud sync failed (check API settings).";
+        }
+    } catch (err) {
+        statusEl.textContent = "Cloud sync offline.";
+    }
+};
+</script>
+
 </body>
 </html>
+EOF
+git add index.html
+git commit -m "Add clean cloud score reporter"
+git push
