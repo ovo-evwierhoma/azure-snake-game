@@ -8,22 +8,19 @@ A browser-based arcade game deployed on a 100% serverless, free-tier **Microsoft
 
 ## 🏗️ Cloud Architecture
 
-```text
-[Player Browser] ──HTTPS──▶ [Azure Static Web Apps (Global CDN)]
-                                   │
-                            /api/scores (POST)
-                                   ▼
-                      [Azure Functions (Managed Node.js API)]
-                                   │
-                         COSMOS_CONNECTION_STRING
-                                   ▼
-                      [Azure Cosmos DB (NoSQL Free Tier)]
-                                   │
-                            Telemetry & Alerts
-                                   ▼
-                      [Azure Application Insights]
-```
-
+    [Player Browser] ──HTTPS──▶ [Azure Static Web Apps (Global CDN)]
+                                       │
+                                /api/scores (POST)
+                                       ▼
+                          [Azure Functions (Managed Node.js API)]
+                                       │
+                             COSMOS_CONNECTION_STRING
+                                       ▼
+                          [Azure Cosmos DB (NoSQL Free Tier)]
+                                       │
+                                Telemetry & Alerts
+                                       ▼
+                          [Azure Application Insights]
 ---
 
 ## 🛠️ Azure Services & Engineering Decisions
