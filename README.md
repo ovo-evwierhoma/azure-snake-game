@@ -2,7 +2,7 @@
 
 A browser-based arcade game deployed on a 100% serverless, free-tier **Microsoft Azure** architecture featuring automated CI/CD, NoSQL score persistence, secret management, and real-time observability.
 
-🔗 **Live Demo:** https://azurestaticapps.net
+🔗 **Live Demo:** https://orange-mushroom-020150c10.6.azurestaticapps.net
 
 ---
 
