@@ -66,7 +66,6 @@ button:hover {
 <button onclick="restartGame()">Restart</button>
 
 <p>Use your keyboard arrow keys to move.</p>
-<p id="cloud-status" style="font-size: 13px; color: #39ff88;"></p>
 
 <script>
 const canvas = document.getElementById("game");
@@ -213,7 +212,7 @@ function gameOver() {
 document.addEventListener("keydown", function(event) {
     const keys = {
         ArrowUp: [0, -1],
-        ArrowDown:,
+        ArrowDown: [0, 1],
         ArrowLeft: [-1, 0],
         ArrowRight: [1, 0]
     };
@@ -232,7 +231,7 @@ document.addEventListener("keydown", function(event) {
 
 resetGame();
 </script>
-
+<p id="cloud-status" style="font-size: 13px; color: #39ff88;"></p>
 <script>
 const originalGameOver = gameOver;
 gameOver = async function() {
@@ -246,11 +245,9 @@ gameOver = async function() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ score: score })
         });
-        if (res.ok) {
-            statusEl.textContent = `Saved ${score} pts to Azure Cloud!`;
-        } else {
-            statusEl.textContent = "Cloud sync failed (check API settings).";
-        }
+        statusEl.textContent = res.ok
+            ? "Saved " + score + " pts to Azure Cloud!"
+            : "Cloud sync failed (check API settings).";
     } catch (err) {
         statusEl.textContent = "Cloud sync offline.";
     }
